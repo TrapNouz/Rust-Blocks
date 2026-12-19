@@ -1,0 +1,116 @@
+/* The new look for Roblox's own pages. Active only while <html> has the `bx` class.
+   Relies on Roblox's built-in dark and light palettes (chosen by site.js) and adjusts them. */
+
+.bx { background: var(--bx-bg); scrollbar-color: var(--bx-line) var(--bx-bg); }
+.bx body, .bx body :is(#wrap, .container-main, .content, .container-footer) { background-color: var(--bx-bg) !important; }
+.bx body { animation: bx-fade .3s backwards; }
+
+/* header */
+.bx body .rbx-header { background-color: var(--bx-bg) !important; border-bottom: 1px solid var(--bx-line); animation: bx-drop .5s var(--bx-out) backwards; }
+.bx .rbx-header .nav-menu-title { position: relative; border-radius: calc(9px * var(--bx-r)); transition: color .2s; }
+.bx .rbx-header .nav-menu-title::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 2px; height: 3px; border-radius: 2px; background: var(--bx-ac); transform: scaleX(0); transition: transform .4s var(--bx-pop); }
+.bx .rbx-header .nav-menu-title:hover::after { transform: scaleX(1); }
+.bx .navbar-brand { transition: rotate .6s var(--bx-pop); }
+.bx .navbar-brand:hover { rotate: 90deg; }
+.bx .navbar-search .input-group { transition: box-shadow .3s var(--bx-out); border-radius: calc(10px * var(--bx-r)); }
+.bx .navbar-search .input-group:focus-within { box-shadow: 0 0 0 4px color-mix(in srgb, var(--bx-ac) 24%, transparent); }
+
+/* left menu for signed-in users */
+.bx .rbx-left-col li a { transition: translate .3s var(--bx-out), background-color .2s; border-radius: calc(9px * var(--bx-r)); }
+.bx .rbx-left-col li a:hover { translate: 4px 0; }
+
+/* headings */
+.bx .content :is(h1, h2, .container-header h3) { text-wrap: balance; }
+.bx #content > * { animation: bx-in .6s var(--bx-out) backwards; }
+
+/* cards */
+.bx :is(.game-card-container, .item-card-container) { transition: filter .25s; }
+.bx :is(.list-item, .catalog-item-container, .profile-item-card, .badge-row, .stack-row, .experience-events-tile) { animation: bx-in .5s var(--bx-out) backwards; }
+.bx :is(.list-item, .catalog-item-container, .badge-row, .experience-events-tile):nth-child(2n) { animation-delay: 50ms; }
+.bx :is(.list-item, .catalog-item-container, .badge-row, .experience-events-tile):nth-child(3n) { animation-delay: 100ms; }
+.bx :is(.game-card-thumb-container, .item-card-thumb-container, .featured-game-icon-container) { border-radius: calc(15px * var(--bx-r)) !important; overflow: hidden; }
+.bx :is(.game-card-thumb, .item-card-thumb-container .thumbnail-2d-container) img { transition: scale .6s var(--bx-out); }
+.bx :is(.game-card-container, .item-card-container):hover :is(.game-card-thumb, .item-card-thumb-container .thumbnail-2d-container) img { scale: 1.060; }
+
+/* game page */
+.bx #game-details-carousel-container { border-radius: calc(18px * var(--bx-r)); overflow: hidden; }
+.bx #game-detail-page .game-name { font-weight: 800; }
+.bx .game-details-play-button-container > button { border-radius: calc(13px * var(--bx-r)) !important; background-color: var(--bx-ac) !important; transition: filter .2s; }
+.bx .game-details-play-button-container > button, .bx .game-details-play-button-container > button * { color: var(--bx-on) !important; }
+.bx .game-details-play-button-container > button:hover { filter: brightness(1.120); }
+.bx .game-details-play-button-container .icon { transition: scale .4s var(--bx-pop); }
+.bx .game-details-play-button-container > button:hover .icon { scale: 1.250; }
+.bx .favorite-follow-vote-share :is(.icon-favorite, .icon-like, .icon-dislike) { transition: scale .35s var(--bx-pop), rotate .35s var(--bx-pop); }
+.bx .favorite-follow-vote-share :is(.icon-favorite, .icon-like, .icon-dislike):hover { scale: 1.250; rotate: -8deg; }
+.bx .favorite-follow-vote-share :is(.icon-favorite, .icon-like, .icon-dislike):active { scale: .8; }
+.bx .tab-pane.active { animation: bx-in .45s var(--bx-out); }
+.bx body .rbx-tabs-horizontal .nav-tabs { border-radius: calc(13px * var(--bx-r)); overflow: hidden; }
+.bx body .rbx-tab .rbx-tab-heading { background: var(--bx-1) !important; box-shadow: none !important; position: relative; transition: background-color .2s; }
+.bx body .rbx-tab .rbx-tab-heading:hover { background: var(--bx-2) !important; }
+.bx .rbx-tab .rbx-tab-heading::after { content: ""; position: absolute; inset: auto 0 0; height: 3px; background: var(--bx-ac); transform: scaleX(0); transition: transform .4s var(--bx-out); }
+.bx .rbx-tab.active .rbx-tab-heading::after { transform: scaleX(1); }
+
+/* controls */
+.bx body :is(.btn-primary-md, .btn-growth-md, .btn-cta-md) { border-color: var(--bx-ac) !important; background-color: var(--bx-ac) !important; color: var(--bx-on) !important; border-radius: calc(10px * var(--bx-r)); transition: filter .2s; }
+.bx body :is(.btn-primary-md, .btn-growth-md, .btn-cta-md):hover { filter: brightness(1.120); }
+.bx :is(.form-control, .input-field) { transition: box-shadow .3s var(--bx-out), border-color .2s; }
+.bx :is(.form-control, .input-field):focus { box-shadow: 0 0 0 4px color-mix(in srgb, var(--bx-ac) 24%, transparent) !important; }
+.bx :is(.dropdown-menu, .popover, .filters-modal-container, [role="menu"], [role="listbox"]) { animation: bx-pop-in .32s var(--bx-pop); transform-origin: top; }
+.bx :is(.modal-dialog, [role="dialog"]) { animation: bx-sheet .42s var(--bx-pop); }
+.bx .modal-backdrop { animation: bx-fade .2s; }
+.bx :is(.alert.on, .tooltip) { animation: bx-drop .3s var(--bx-out); }
+.bx .topic { transition: background-color .2s; }
+.bx a.text-link, .bx .text-name { transition: color .2s; }
+@keyframes bx-pop-in { from { opacity: 0; scale: .94; } }
+@keyframes bx-sheet { from { opacity: 0; translate: 0 24px; scale: .96; } }
+
+/* Parts far down the page are not laid out until they are nearly in view. */
+.bx :is(.container-footer, .game-badges-list, .recommended-games-container) { content-visibility: auto; contain-intrinsic-size: auto 420px; }
+
+/* Rust Blocks bookmark button on Roblox's cards (RoValra's own sits on the left) and game pages */
+.bx-host { position: relative; }
+.bx-mark {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: calc(10px * var(--bx-r));
+  background: #0f1114d9;
+  color: #fff;
+  cursor: pointer;
+  opacity: 0;
+  scale: .7;
+  transition: opacity .2s, scale .35s var(--bx-pop), background-color .2s, color .2s;
+}
+.bx-mark svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.800; stroke-linejoin: round; }
+.bx-host:hover .bx-mark, .bx-mark:focus-visible, .bx-mark[aria-pressed="true"], .bx-mark.wide { opacity: 1; scale: 1; }
+@media (hover: none) { .bx-mark { opacity: 1; scale: 1; } }
+.bx-mark[aria-pressed="true"] { background: var(--bx-ac); color: var(--bx-on); }
+.bx-mark[aria-pressed="true"] svg { fill: currentColor; }
+.bx-mark.pop svg { animation: bx-mark .5s var(--bx-out); }
+.bx-mark:focus-visible { outline: 2px solid var(--bx-ac); outline-offset: 2px; }
+.bx-mark.wide { position: static; display: inline-flex; align-items: center; gap: 8px; width: auto; height: 36px; margin-top: 10px; padding: 0 13px; background-color: var(--bx-2); color: var(--bx-tx); font: 650 15px/1 var(--bx-font); }
+.bx-mark.wide[aria-pressed="true"] { background-color: var(--bx-ac); color: var(--bx-on); }
+.bx-mark .lbl::after { content: "Bookmark"; }
+.bx-mark[aria-pressed="true"] .lbl::after { content: "Bookmarked"; }
+#bx-marks { margin: 0 0 28px; padding: 18px 20px 8px; border-radius: calc(18px * var(--bx-r)); background: var(--bx-1); }
+#bx-marks .rail { margin: 0 -20px; padding: 10px 20px 14px; }
+
+/* Roblox's newer buttons take their color from these two-step variables. */
+.bx body {
+  --color-surface-0: var(--bx-bg) !important;
+  --color-surface-100: var(--bx-1) !important;
+  --color-surface-200: var(--bx-2) !important;
+  --color-surface-300: var(--bx-line) !important;
+  --color-content-emphasis: var(--bx-tx) !important;
+  --color-action-emphasis-background: var(--bx-ac) !important;
+  --color-action-emphasis-foreground: var(--bx-on) !important;
+  --color-action-emphasis-border: var(--bx-ac) !important;
+}
+.bx #sign-up-button { background-color: var(--bx-ac) !important; border-color: var(--bx-ac) !important; color: var(--bx-on) !important; }

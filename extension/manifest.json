@@ -1,0 +1,44 @@
+{
+  "manifest_version": 2,
+  "name": "Rust Blocks",
+  "version": "0.1.0",
+  "description": "A faster, animated redesign of the Roblox website, powered by Rust. Unofficial; not affiliated with Roblox.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "rust-blocks@local.extension",
+      "strict_min_version": "128.0",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  },
+  "icons": { "48": "icons/icon.svg", "96": "icons/icon.svg" },
+  "permissions": [
+    "storage",
+    "webRequest",
+    "webRequestBlocking",
+    "*://*.roblox.com/*",
+    "*://*.sentry.io/*",
+    "*://*.google-analytics.com/*",
+    "*://*.googletagmanager.com/*",
+    "*://*.scorecardresearch.com/*",
+    "*://*.doubleclick.net/*",
+    "*://analytics.tiktok.com/*",
+    "*://*.sc-static.net/*",
+    "*://tr.snapchat.com/*"
+  ],
+  "content_security_policy": "script-src 'self' 'wasm-unsafe-eval'; object-src 'none'",
+  "background": { "scripts": ["engine.wasm.js", "core.js", "background.js"] },
+  "content_scripts": [
+    {
+      "matches": ["*://www.roblox.com/*"],
+      "run_at": "document_start",
+      "css": ["ui.css", "site.css"],
+      "js": ["engine.wasm.js", "core.js", "motion.js", "bookmarks.js", "pages.js", "site.js", "support.js"]
+    }
+  ],
+  "browser_action": {
+    "default_title": "Rust Blocks settings",
+    "default_icon": "icons/icon.svg",
+    "default_popup": "settings.html"
+  },
+  "options_ui": { "page": "settings.html", "open_in_tab": true }
+}

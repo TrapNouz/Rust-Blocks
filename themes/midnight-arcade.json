@@ -1,0 +1,9 @@
+{
+  "name": "Midnight Arcade",
+  "author": "Rust Blocks",
+  "bg": "#0b1026",
+  "panel": "#151c3d",
+  "text": "#eef1ff",
+  "accent": "#ffd23f",
+  "round": 60
+}

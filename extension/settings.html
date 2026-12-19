@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rust Blocks settings</title>
+<link rel="icon" href="icons/icon.svg">
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="settings.css">
+</head>
+<body class="bx-ui">
+<header class="top"><img src="icons/icon.svg" alt="" width="30" height="30"><h1>Rust Blocks</h1></header>
+
+<section>
+  <h2>Features</h2>
+  <label class="sw row"><input type="checkbox" data-key="fast"><i></i><span><b>Fast pages</b><small>Charts and search drawn by the Rust engine instead of Roblox</small></span></label>
+  <label class="sw row"><input type="checkbox" data-key="restyle"><i></i><span><b>New look everywhere else</b><small>Dark redesign on Roblox's own pages</small></span></label>
+  <label class="sw row"><input type="checkbox" data-key="bookmarks"><i></i><span><b>Bookmarks</b><small>Your own list, kept in this browser. Turning this off hides it without deleting anything</small></span></label>
+  <label class="sw row"><input type="checkbox" data-key="block"><i></i><span><b>Block trackers</b><small id="blocked">Skips analytics requests so pages have less to load</small></span></label>
+</section>
+
+<section>
+  <h2>Home</h2>
+  <div class="pick"><span>Roblox home opens</span><div class="seg" data-key="start"><button value="roblox">Roblox home</button><button value="rustblocks">Rust Blocks</button></div></div>
+  <div class="pick"><span>Menu</span><div class="seg" data-key="nav"><button value="left">Left</button><button value="top">Top</button><button value="right">Right</button></div></div>
+  <div class="pick"><span>Top five list</span><div class="seg" data-key="hero"><button value="left">Left</button><button value="right">Right</button></div></div>
+  <p class="hint">To reorder or hide sections, open Charts on Roblox and press Customize.</p>
+</section>
+
+<section>
+  <h2>Look</h2>
+  <div class="pick"><span>Animations</span><div class="seg" data-key="motion"><button value="system">Follow system</button><button value="on">Always</button><button value="off">Off</button></div></div>
+</section>
+
+<section id="themes">
+  <h2>Themes</h2>
+  <div class="swatches" id="built"></div>
+  <h3>Yours</h3>
+  <div class="swatches" id="mine"></div>
+  <div class="swatches" id="community"></div>
+  <div class="tools">
+    <button type="button" class="reset" id="make">Make a theme</button>
+    <button type="button" class="reset" id="browse" hidden>Community themes</button>
+  </div>
+  <div class="tools"><input id="code" class="text" placeholder="Paste a theme code" aria-label="Theme code" autocomplete="off" spellcheck="false"><button type="button" class="reset" id="add">Add</button></div>
+  <p class="hint" id="t-said" role="status"></p>
+
+  <form id="maker" hidden>
+    <div id="preview"><div class="p-bar"><i></i><b id="p-name"></b><span>Charts</span><em>Sign Up</em></div><div class="p-card"><u></u><div><b><q>1</q> Example game</b><small>94% rating, 12.3K playing</small></div></div></div>
+    <p id="legible"></p>
+    <div class="two"><label>Name<input name="name" class="text" maxlength="40" required></label><label>Made by (optional)<input name="author" class="text" maxlength="30"></label></div>
+    <div class="colors"><label><input type="color" name="bg">Background</label><label><input type="color" name="panel">Panels</label><label><input type="color" name="text">Text</label><label><input type="color" name="accent">Accent</label></div>
+    <label class="slide-row">Corners<span>Square</span><input type="range" name="round" min="0" max="200" step="10"><span>Round</span></label>
+    <div class="tools"><button class="reset main">Save and use</button><button type="button" class="reset" id="copy">Copy share code</button><button type="button" class="reset" id="publish" hidden>Publish</button></div>
+  </form>
+</section>
+
+<footer><button type="button" class="reset" id="reset">Reset settings</button><a class="reset" id="give" target="_blank" rel="noopener" hidden>Support the creator</a><span role="status" id="said"></span></footer>
+<script src="engine.wasm.js"></script>
+<script src="core.js"></script>
+<script src="settings.js"></script>
+<script src="themes.js"></script>
+</body>
+</html>
