@@ -1,0 +1,20 @@
+# Pushing a tag such as v0.1.0 builds the extension and publishes it as a download.
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: rustup target add wasm32-unknown-unknown
+      - run: node tools/build.mjs
+      - run: gh release create "$GITHUB_REF_NAME" dist/rust-blocks.xpi --prerelease --title "Rust Blocks $GITHUB_REF_NAME" --notes-file .github/release-notes.md
+        env:
+          GH_TOKEN: ${{ github.token }}

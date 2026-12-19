@@ -16,6 +16,10 @@ Unofficial. Not made by, or connected to, Roblox Corporation.
 
 Every feature has its own switch, behind the toolbar button.
 
+## Download
+
+Get `rust-blocks.xpi` from the [releases page](https://github.com/TrapNouz/Rust-Blocks/releases). GitHub's **Code → Download ZIP** is source code only and cannot be installed.
+
 ## Build
 
 You need [Rust](https://rustup.rs) and Node.js 22.2 or newer. There are no other dependencies.
